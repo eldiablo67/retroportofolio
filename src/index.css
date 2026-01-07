@@ -1,0 +1,116 @@
+/* =======================
+   GLOBAL RESET
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: #02010a;
+  color: #f5f7ff;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* =======================
+   HERO SECTION
+======================= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Three.js canvas */
+.hero canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* =======================
+   TEXT OVERLAY
+======================= */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+/* MAIN NAME (ONLY THING SHOWN INITIALLY) */
+.hero-name {
+  font-family: "Poller One", system-ui, sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(3.2rem, 8vw, 6.8rem);
+  letter-spacing: 0.06em;
+  color: #f7f2d0; /* warm Star Wars-ish */
+  text-shadow: 0 0 22px rgba(255, 220, 140, 0.25),
+    0 0 55px rgba(120, 140, 255, 0.18);
+
+  transform: perspective(800px) rotateX(10deg);
+}
+
+/* =======================
+   OPTIONAL SUBTEXT (HIDDEN BY DEFAULT)
+======================= */
+.hero-sub {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  opacity: 0.6;
+  letter-spacing: 0.04em;
+}
+
+/* =======================
+   TITLE ANIMATION
+======================= */
+@keyframes titleFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =======================
+   CONTENT SECTIONS
+======================= */
+.section {
+  position: relative;
+  z-index: 3;
+  padding: 6rem 8vw;
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 1, 10, 0),
+    rgba(2, 1, 10, 0.75) 25%,
+    #02010a 100%
+  );
+}
+
+.section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  letter-spacing: -0.01em;
+}
+
+/* =======================
+   SMOOTH SCROLL
+======================= */
+html {
+  scroll-behavior: smooth;
+}
